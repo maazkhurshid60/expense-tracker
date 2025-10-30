@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="expenseApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Expense Tracker</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body ng-controller="ExpenseController">
+
+  <div class="container">
+    <h1>💰 Expense Tracker</h1>
+
+    <form ng-submit="addOrUpdateExpense()">
+      <input type="text" ng-model="expense.title" placeholder="Title" required>
+      <input type="number" ng-model="expense.amount" placeholder="Amount" required>
+      <input type="text" ng-model="expense.category" placeholder="Category" required>
+      <input type="date" ng-model="expense.date" required>
+      <button type="submit">{{ editMode ? 'Update' : 'Add' }} Expense</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Amount</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="exp in expenses">
+          <td>{{ exp.title }}</td>
+          <td>{{ exp.amount | currency }}</td>
+          <td>{{ exp.category }}</td>
+          <td>{{ exp.date | date:'yyyy-MM-dd' }}</td>
+          <td>
+            <button ng-click="editExpense(exp)">Edit</button>
+            <button ng-click="deleteExpense(exp)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
